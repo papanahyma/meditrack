@@ -1,14 +1,19 @@
-import cron from 'node-cron'
-import webpush from 'web-push'
-import Medication from '../models/Medication.js'
-import User from '../models/User.js'
-import { sendEmail } from "../utils/sendEmail.js"
+import 'dotenv/config';
+
+import cron from 'node-cron';
+import webpush from 'web-push';
+import Medication from '../models/Medication.js';
+import User from '../models/User.js';
+import { sendEmail } from '../utils/sendEmail.js';
+
+console.log('VAPID PUBLIC KEY:', !!process.env.VAPID_PUBLIC_KEY);
+console.log('VAPID PRIVATE KEY:', !!process.env.VAPID_PRIVATE_KEY);
 
 webpush.setVapidDetails(
   'mailto:' + process.env.EMAIL_USER,
   process.env.VAPID_PUBLIC_KEY,
   process.env.VAPID_PRIVATE_KEY
-)
+);
 
 const parseTime = (time) => {
   if (!time) return { hour: -1, minute: -1 }
